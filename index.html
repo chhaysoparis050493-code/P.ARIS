@@ -1,0 +1,933 @@
+<!DOCTYPE html>
+<html lang="km" class="h-full">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ប្រព័ន្ធគ្រប់គ្រងមន្ត្រីរាជការ - មន្ទីរផែនការខេត្តកោះកុង</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Font: Hanuman & Siemreap -->
+    <link href="https://fonts.googleapis.com/css2?family=Hanuman:wght@400;700;900&family=Siemreap&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Siemreap', 'Hanuman', sans-serif;
+            background-color: #f3f4f6;
+        }
+        .khmer-title {
+            font-family: 'Hanuman', serif;
+        }
+        @media print {
+            body * {
+                visibility: hidden;
+            }
+            #idcard-modal, #idcard-modal * {
+                visibility: visible;
+            }
+            #idcard-modal {
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 100%;
+                height: 100%;
+                background: white !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+        }
+    </style>
+</head>
+<body class="h-full flex flex-col">
+
+    <!-- Top Header -->
+    <header class="bg-gradient-to-r from-blue-900 via-blue-800 to-indigo-900 text-white shadow-lg no-print">
+        <div class="max-w-7xl mx-auto px-4 py-3 flex flex-col md:flex-row justify-between items-center gap-4">
+            <div class="flex items-center space-x-3 rtl:space-x-reverse">
+                <div class="w-12 h-12 bg-amber-400 rounded-full flex items-center justify-center text-blue-900 font-bold text-xl shadow-inner border-2 border-white">
+                    <i class="fa-solid fa-landmark"></i>
+                </div>
+                <div>
+                    <h1 class="khmer-title text-lg md:text-xl font-bold tracking-wide">មន្ទីរផែនការខេត្តកោះកុង</h1>
+                    <p class="text-xs text-blue-200">ប្រព័ន្ធគ្រប់គ្រងទិន្នន័យមន្ត្រីរាជការ និងរដ្ឋបាលស្វ័យប្រវត្តិ</p>
+                </div>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+                <button onclick="switchTab('dashboard')" id="btn-tab-dashboard" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-white/20 hover:bg-white/30 transition flex items-center gap-1.5 active">
+                    <i class="fa-solid fa-chart-pie"></i> ទិដ្ឋភាពទូទៅ
+                </button>
+                <button onclick="switchTab('staff')" id="btn-tab-staff" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-white/10 hover:bg-white/30 transition flex items-center gap-1.5">
+                    <i class="fa-solid fa-users"></i> បញ្ជីមន្ត្រីរាជការ
+                </button>
+                <button onclick="switchTab('structure')" id="btn-tab-structure" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-white/10 hover:bg-white/30 transition flex items-center gap-1.5">
+                    <i class="fa-solid fa-sitemap"></i> រចនាសម្ព័ន្ធ
+                </button>
+                <button onclick="switchTab('attendance')" id="btn-tab-attendance" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-white/10 hover:bg-white/30 transition flex items-center gap-1.5">
+                    <i class="fa-solid fa-calendar-check"></i> វត្តមាន & សុំច្បាប់
+                </button>
+                <button onclick="switchTab('reports')" id="btn-tab-reports" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-white/10 hover:bg-white/30 transition flex items-center gap-1.5">
+                    <i class="fa-solid fa-file-arrow-down"></i> របាយការណ៍ & ទាញយក
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 max-w-7xl w-full mx-auto p-4 md:p-6 overflow-y-auto">
+
+        <!-- TAB 1: DASHBOARD -->
+        <div id="tab-dashboard" class="space-y-6">
+            <div class="bg-gradient-to-r from-blue-700 to-indigo-800 rounded-2xl p-6 text-white shadow-md flex flex-col md:flex-row justify-between items-center gap-4">
+                <div>
+                    <h2 class="khmer-title text-2xl font-bold mb-1">សូមស្វាគមន៍មកកាន់ប្រព័ន្ធគ្រប់គ្រងមន្ត្រីរាជការ</h2>
+                    <p class="text-sm text-blue-100">គ្រប់គ្រងទិន្នន័យមន្ត្រី តាមដានវត្តមាន រចនាសម្ព័ន្ធការិយាល័យ និងរបាយការណ៍មន្ទីរផែនការខេត្តកោះកុង។</p>
+                </div>
+                <button onclick="openAddModal()" class="bg-amber-400 hover:bg-amber-500 text-blue-950 font-bold px-4 py-2.5 rounded-xl shadow transition flex items-center gap-2 text-sm whitespace-nowrap">
+                    <i class="fa-solid fa-user-plus"></i> បញ្ចូលមន្ត្រីថ្មី
+                </button>
+            </div>
+
+            <!-- Stats Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <div class="bg-white p-5 rounded-2xl shadow-sm border border-gray-100 flex items-center justify-between">
+                    <div>
+                        <p class="text-xs text-gray-500 font-medium">មន្ត្រីសរុបក្នុងមន្ទីរ</p>
+                        <h3 id="stat-total" class="text-2xl font-bold text-gray-800 mt-1">0</h3>
+                    </div>
+                    <div class="w-12 h-12 bg-blue-50 text-blue-600 rounded-xl flex items-center justify-center text-xl">
+                        <i class="fa-solid fa-users"></i>
+                    </div>
+                </div>
+                <div class="bg-white p-5 rounded-2xl shadow-sm border border-gray-100 flex items-center justify-between">
+                    <div>
+                        <p class="text-xs text-gray-500 font-medium">មន្ត្រីស្រ្តី</p>
+                        <h3 id="stat-female" class="text-2xl font-bold text-pink-600 mt-1">0</h3>
+                    </div>
+                    <div class="w-12 h-12 bg-pink-50 text-pink-600 rounded-xl flex items-center justify-center text-xl">
+                        <i class="fa-solid fa-venus"></i>
+                    </div>
+                </div>
+                <div class="bg-white p-5 rounded-2xl shadow-sm border border-gray-100 flex items-center justify-between">
+                    <div>
+                        <p class="text-xs text-gray-500 font-medium">ចំនួនការិយាល័យ</p>
+                        <h3 class="text-2xl font-bold text-indigo-600 mt-1">9</h3>
+                    </div>
+                    <div class="w-12 h-12 bg-indigo-50 text-indigo-600 rounded-xl flex items-center justify-center text-xl">
+                        <i class="fa-solid fa-building-user"></i>
+                    </div>
+                </div>
+                <div class="bg-white p-5 rounded-2xl shadow-sm border border-gray-100 flex items-center justify-between">
+                    <div>
+                        <p class="text-xs text-gray-500 font-medium">វត្តមានថ្ងៃនេះ</p>
+                        <h3 id="stat-attendance" class="text-2xl font-bold text-emerald-600 mt-1">0%</h3>
+                    </div>
+                    <div class="w-12 h-12 bg-emerald-50 text-emerald-600 rounded-xl flex items-center justify-center text-xl">
+                        <i class="fa-solid fa-clipboard-user"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Office Breakdown -->
+            <div class="bg-white rounded-2xl p-6 shadow-sm border border-gray-100">
+                <h3 class="khmer-title text-lg font-bold text-gray-800 mb-4 flex items-center gap-2">
+                    <i class="fa-solid fa-chart-bar text-blue-600"></i> ចែករំលែកមន្ត្រីតាមការិយាល័យចំណុះ
+                </h3>
+                <div id="office-stats-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                    <!-- Populated via JS -->
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB 2: STAFF LIST -->
+        <div id="tab-staff" class="space-y-6 hidden">
+            <div class="bg-white rounded-2xl p-4 shadow-sm border border-gray-100 flex flex-col md:flex-row justify-between items-center gap-4">
+                <div class="flex flex-wrap items-center gap-3 w-full md:w-auto">
+                    <div class="relative flex-1 md:w-72">
+                        <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-gray-400"><i class="fa-solid fa-search"></i></span>
+                        <input type="text" id="search-input" onkeyup="filterStaff()" placeholder="ស្វែងរកតាមឈ្មោះ, អត្តលេខ, ទូរស័ព្ទ..." class="w-full pl-9 pr-4 py-2 border border-gray-200 rounded-xl text-xs focus:outline-none focus:border-blue-500">
+                    </div>
+                    <select id="filter-office" onchange="filterStaff()" class="border border-gray-200 rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-blue-500 bg-white">
+                        <option value="">-- រាល់ការិយាល័យទាំងអស់ --</option>
+                        <option value="ការិយាល័យរដ្ឋបាល និងហិរញ្ញវត្ថុ">ការិយាល័យរដ្ឋបាល និងហិរញ្ញវត្ថុ</option>
+                        <option value="ការិយាល័យផែនការ">ការិយាល័យផែនការ</option>
+                        <option value="ការិយាល័យស្ថិតិ">ការិយាល័យស្ថិតិ</option>
+                        <option value="ការិយាល័យអត្តសញ្ញាណកម្មគ្រួសារក្រីក្រ">ការិយាល័យអត្តសញ្ញាណកម្មគ្រួសារក្រីក្រ</option>
+                        <option value="ការិយាល័យប្រជាជន និងអភិវឌ្ឍន៍">ការិយាល័យប្រជាជន និងអភិវឌ្ឍន៍</option>
+                        <option value="ការិយាល័យតាមដាន និងត្រួតពិនិត្យ">ការិយាល័យតាមដាន និងត្រួតពិនិត្យ</option>
+                        <option value="ការិយាល័យគ្រប់គ្រងទិន្នន័យ បច្ចេកវិទ្យា និងព័ត៌មាន">ការិយាល័យគ្រប់គ្រងទិន្នន័យ បច្ចេកវិទ្យា និងព័ត៌មាន</option>
+                        <option value="ការិយាល័យស្ថិតិវិទ្យាសាស្រ្ត បច្ចេកវិទ្យា និងនវានុវត្តន៍">ការិយាល័យស្ថិតិវិទ្យាសាស្រ្ត បច្ចេកវិទ្យា និងនវានុវត្តន៍</option>
+                    </select>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button onclick="openAddModal()" class="bg-blue-600 hover:bg-blue-700 text-white font-semibold px-4 py-2 rounded-xl text-xs shadow transition flex items-center gap-1.5">
+                        <i class="fa-solid fa-plus"></i> បញ្ចូលមន្ត្រី
+                    </button>
+                    <button onclick="exportDataJSON()" class="bg-gray-100 hover:bg-gray-200 text-gray-700 font-semibold px-3 py-2 rounded-xl text-xs transition flex items-center gap-1.5" title="រក្សាទុកទិន្នន័យជាឯកសារ">
+                        <i class="fa-solid fa-download"></i> បម្រុងទុក
+                    </button>
+                    <label class="bg-gray-100 hover:bg-gray-200 text-gray-700 font-semibold px-3 py-2 rounded-xl text-xs transition flex items-center gap-1.5 cursor-pointer" title="ទាញយកទិន្នន័យចូលវិញ">
+                        <i class="fa-solid fa-upload"></i> ស្ដារ
+                        <input type="file" id="import-file" onchange="importDataJSON(event)" class="hidden" accept=".json">
+                    </label>
+                </div>
+            </div>
+
+            <!-- Staff Table -->
+            <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-gray-50 border-b border-gray-100 text-gray-600 text-xs uppercase font-semibold">
+                                <th class="py-3 px-4">ល.រ</th>
+                                <th class="py-3 px-4">រូបភាព / អត្តលេខ / ឈ្មោះមន្ត្រី</th>
+                                <th class="py-3 px-4">តួនាទី / ក្របខណ្ឌ</th>
+                                <th class="py-3 px-4">ការិយាល័យ</th>
+                                <th class="py-3 px-4">សញ្ញាបត្រ / កាលបរិច្ឆេទ / ទូរស័ព្ទ</th>
+                                <th class="py-3 px-4">ស្ថានភាពគ្រួសារ និងប្តី/ប្រពន្ធ</th>
+                                <th class="py-3 px-4 text-center">សកម្មភាព</th>
+                            </tr>
+                        </thead>
+                        <tbody id="staff-table-body" class="divide-y divide-gray-100 text-sm text-gray-700">
+                            <!-- Populated via JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB 3: STRUCTURE -->
+        <div id="tab-structure" class="space-y-6 hidden">
+            <div class="bg-white rounded-2xl p-6 shadow-sm border border-gray-100">
+                <div class="text-center max-w-2xl mx-auto mb-8">
+                    <h3 class="khmer-title text-xl font-bold text-blue-900">រចនាសម្ព័ន្ធស្ថាប័ន មន្ទីរផែនការខេត្តកោះកុង</h3>
+                    <p class="text-xs text-gray-500 mt-1">ថ្នាក់ដឹកនាំ និងការិយាល័យចំណុះទាំង ៨ ក្រោមឱវាទមន្ទីរផែនការខេត្ត</p>
+                </div>
+                <div class="flex justify-center mb-6">
+                    <div class="bg-gradient-to-r from-blue-900 to-indigo-900 text-white px-6 py-3 rounded-2xl shadow text-center border-2 border-amber-400">
+                        <p class="text-xs text-amber-300 font-bold uppercase">ប្រធានមន្ទីរ</p>
+                        <h4 class="khmer-title font-bold text-lg">ឯកឧត្តម / លោកជំទាវ ប្រធានមន្ទីរ</h4>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4" id="org-structure-grid">
+                    <!-- Populated via JS -->
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB 4: ATTENDANCE & LEAVE -->
+        <div id="tab-attendance" class="space-y-6 hidden">
+            <div class="bg-white rounded-2xl p-6 shadow-sm border border-gray-100">
+                <div class="flex flex-col md:flex-row justify-between items-center mb-6 gap-4">
+                    <div>
+                        <h3 class="khmer-title text-lg font-bold text-gray-800">គ្រប់គ្រងវត្តមាន និងការសុំច្បាប់</h3>
+                        <p class="text-xs text-gray-500">កត់ត្រាវត្តមានប្រចាំថ្ងៃ និងច្បាប់ទลาសម្រាកផ្សេងៗរបស់មន្ត្រីរាជការ</p>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <input type="date" id="attendance-date" class="border border-gray-200 rounded-xl px-3 py-2 text-xs bg-white focus:outline-none focus:border-blue-500">
+                        <button onclick="saveAttendance()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-semibold px-4 py-2 rounded-xl text-xs transition">
+                            <i class="fa-solid fa-save"></i> រក្សាទុកវត្តមាន
+                        </button>
+                    </div>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-gray-50 border-b border-gray-100 text-gray-600 text-xs uppercase font-semibold">
+                                <th class="py-3 px-4">អត្តលេខ / ឈ្មោះមន្ត្រី</th>
+                                <th class="py-3 px-4">ការិយាល័យ</th>
+                                <th class="py-3 px-4 text-center">វត្តមាន (វត្តមាន / ច្បាប់ / អវត្តមាន)</th>
+                                <th class="py-3 px-4">កំណត់សម្គាល់ / មូលហេតុសុំច្បាប់</th>
+                            </tr>
+                        </thead>
+                        <tbody id="attendance-table-body" class="divide-y divide-gray-100 text-sm">
+                            <!-- Populated via JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB 5: REPORTS -->
+        <div id="tab-reports" class="space-y-6 hidden">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="bg-white rounded-2xl p-6 shadow-sm border border-gray-100 space-y-4">
+                    <div class="w-12 h-12 bg-blue-50 text-blue-600 rounded-xl flex items-center justify-center text-xl">
+                        <i class="fa-solid fa-file-excel"></i>
+                    </div>
+                    <h3 class="khmer-title text-lg font-bold text-gray-800">របាយការណ៍ស្ថិតិមន្ត្រីសរុប</h3>
+                    <p class="text-xs text-gray-500">ទាញយករបាយការណ៍បញ្ជីឈ្មោះមន្ត្រីរាជការតាមទម្រង់ស្តង់ដារ និងបោះពុម្ពជាផ្លូវការ។</p>
+                    <button onclick="printReport()" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2.5 rounded-xl text-xs transition flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-print"></i> បោះពុម្ពរបាយការណ៍ផ្លូវការ
+                    </button>
+                </div>
+                <div class="bg-white rounded-2xl p-6 shadow-sm border border-gray-100 space-y-4">
+                    <div class="w-12 h-12 bg-amber-50 text-amber-600 rounded-xl flex items-center justify-center text-xl">
+                        <i class="fa-solid fa-id-card"></i>
+                    </div>
+                    <h3 class="khmer-title text-lg font-bold text-gray-800">ប័ណ្ណសម្គាល់ខ្លួនមន្ត្រី (ID Card)</h3>
+                    <p class="text-xs text-gray-500">ជ្រើសរើសមន្ត្រីពីបញ្ជីដើម្បីបង្កើត និងបោះពុម្ពប័ណ្ណសម្គាល់ខ្លួនប្រចាំការិយាល័យ។</p>
+                    <button onclick="switchTab('staff')" class="w-full bg-amber-500 hover:bg-amber-600 text-blue-950 font-bold py-2.5 rounded-xl text-xs transition flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-arrow-right"></i> ទៅកាន់បញ្ជីមន្ត្រីដើម្បីបើកប័ណ្ណ
+                    </button>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Add/Edit Staff Modal -->
+    <div id="staff-modal" class="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center hidden p-4 overflow-y-auto">
+        <div class="bg-white rounded-2xl max-w-2xl w-full shadow-2xl overflow-hidden my-8">
+            <div class="bg-blue-900 text-white p-4 flex justify-between items-center">
+                <h3 id="modal-title" class="khmer-title font-bold text-lg">បញ្ជូលព័ត៌មានមន្ត្រីរាជការថ្មី</h3>
+                <button onclick="closeModal()" class="text-blue-200 hover:text-white text-lg"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <form id="staff-form" onsubmit="saveStaff(event)" class="p-6 space-y-4 max-h-[80vh] overflow-y-auto">
+                <input type="hidden" id="staff-id">
+                <input type="hidden" id="staff-photo">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div class="sm:col-span-2 bg-blue-50/50 p-4 rounded-xl border border-blue-100 flex flex-col sm:flex-row items-center gap-4">
+                        <div class="w-20 h-20 rounded-full bg-gray-200 overflow-hidden flex items-center justify-center border-2 border-blue-200 shrink-0 shadow">
+                            <img id="preview-avatar" src="https://placehold.co/150x150/e2e8f0/475569?text=PHOTO" alt="Preview" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/150x150/e2e8f0/475569?text=PHOTO'">
+                        </div>
+                        <div class="flex-1 w-full space-y-2">
+                            <label class="block text-xs font-semibold text-gray-700">រូបថតមន្ត្រី (ជ្រើសរើសពីឧបករណ៍ ឬបញ្ចូលតំណ URL)</label>
+                            <div class="flex flex-wrap gap-2 items-center">
+                                <label class="bg-blue-600 hover:bg-blue-700 text-white px-3 py-1.5 rounded-xl text-xs font-semibold cursor-pointer transition flex items-center gap-1.5">
+                                    <i class="fa-solid fa-upload"></i> ជ្រើសរើសរូបភាព
+                                    <input type="file" id="staff-photo-file" accept="image/*" onchange="handleImageUpload(event)" class="hidden">
+                                </label>
+                                <button type="button" onclick="clearPhoto()" class="bg-gray-200 hover:bg-gray-300 text-gray-700 px-3 py-1.5 rounded-xl text-xs font-semibold transition">
+                                    លុបរូបថត
+                                </button>
+                            </div>
+                            <div>
+                                <input type="url" id="staff-photo-url" placeholder="ឬបញ្ចូលតំណភ្ជាប់រូបភាព (URL)..." oninput="updatePhotoPreview(this.value)" class="w-full border border-gray-200 rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-blue-500 bg-white">
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-medium text-gray-700 mb-1">អត្តលេខមន្ត្រី *</label>
+                        <input type="text" id="staff-code" required class="w-full border border-gray-200 rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-blue-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-medium text-gray-700 mb-1">លេខអត្តសញ្ញាណប័ណ្ណសញ្ជាតិខ្មែរ</label>
+                        <input type="text" id="staff-nid" placeholder="000 000 000" class="w-full border border-gray-200 rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-blue-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-medium text-gray-700 mb-1">គោត្តនាម និងនាមខ្លួន (ភាសាខ្មែរ) *</label>
+                        <input type="text" id="staff-name" required placeholder="ឧ. ចាន់ សុភា" class="w-full border border-gray-200 rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-blue-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-medium text-gray-700 mb-1">ឈ្មោះ (អក្សរឡាតាំង)</label>
+                        <input type="text" id="staff-latin" placeholder="ឧ. Chan Sophea" class="w-full border border-gray-200 rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-blue-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-medium text-gray-700 mb-1">ភេទ *</label>
+                        <select id="staff-gender" class="w-full border border-gray-200 rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-blue-500 bg-white">
+                            <option value="ប្រុស">ប្រុស</option>
+                            <option value="ស្រី">ស្រី</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-medium text-gray-700 mb-1">ថ្ងៃខែឆ្នាំកំណើត</label>
+                        <input type="date" id="staff-dob" class="w-full border border-gray-200 rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-blue-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-medium text-gray-700 mb-1">ថ្ងៃខែឆ្នាំចូលបម្រើការងារ</label>
+                        <input type="date" id="staff-hiredate" class="w-full border border-gray-200 rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-blue-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-medium text-gray-700 mb-1">តួនាទីក្នុងអង្គភាព *</label>
+                        <input type="text" id="staff-position" required placeholder="ឧ. មន្ត្រីការិយាល័យ..." class="w-full border border-gray-200 rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-blue-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-medium text-gray-700 mb-1">ការិយាល័យចំណុះ *</label>
+                        <select id="staff-office" required class="w-full border border-gray-200 rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-blue-500 bg-white">
+                            <option value="ការិយាល័យរដ្ឋបាល និងហិរញ្ញវត្ថុ">ការិយាល័យរដ្ឋបាល និងហិរញ្ញវត្ថុ</option>
+                            <option value="ការិយាល័យផែនការ">ការិយាល័យផែនការ</option>
+                            <option value="ការិយាល័យស្ថិតិ">ការិយាល័យស្ថិតិ</option>
+                            <option value="ការិយាល័យអត្តសញ្ញាណកម្មគ្រួសារក្រីក្រ">ការិយាល័យអត្តសញ្ញាណកម្មគ្រួសារក្រីក្រ</option>
+                            <option value="ការិយាល័យប្រជាជន និងអភិវឌ្ឍន៍">ការិយាល័យប្រជាជន និងអភិវឌ្ឍន៍</option>
+                            <option value="ការិយាល័យតាមដាន និងត្រួតពិនិត្យ">ការិយាល័យតាមដាន និងត្រួតពិនិត្យ</option>
+                            <option value="ការិយាល័យគ្រប់គ្រងទិន្នន័យ បច្ចេកវិទ្យា និងព័ត៌មាន">ការិយាល័យគ្រប់គ្រងទិន្នន័យ បច្ចេកវិទ្យា និងព័ត៌មាន</option>
+                            <option value="ការិយាល័យស្ថិតិវិទ្យាសាស្រ្ត បច្ចេកវិទ្យា និងនវានុវត្តន៍">ការិយាល័យស្ថិតិវិទ្យាសាស្រ្ត បច្ចេកវិទ្យា និងនវានុវត្តន៍</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-medium text-gray-700 mb-1">ក្របខណ្ឌ / កាំប្រាក់</label>
+                        <input type="text" id="staff-rank" placeholder="ឧ. មន្ត្រីក្របខណ្ឌ ក.១" class="w-full border border-gray-200 rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-blue-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-medium text-gray-700 mb-1">កម្រិតសញ្ញាបត្រ</label>
+                        <select id="staff-degree" class="w-full border border-gray-200 rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-blue-500 bg-white">
+                            <option value="បរិញ្ញាបត្រជាន់ខ្ពស់ (អនុបណ្ឌិត)">បរិញ្ញាបត្រជាន់ខ្ពស់ (អនុបណ្ឌិត)</option>
+                            <option value="បរិញ្ញាបត្រ">បរិញ្ញាបត្រ</option>
+                            <option value="បរិញ្ញាបត្ររង">បរិញ្ញាបត្ររង</option>
+                            <option value="សញ្ញាបត្រមធ្យមសិក្សាទុតិយភូមិ">សញ្ញាបត្រមធ្យមសិក្សាទុតិយភូមិ</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-medium text-gray-700 mb-1">ជំនាញឯកទេស</label>
+                        <input type="text" id="staff-major" placeholder="ឧ. គ្រប់គ្រងពាណិជ្ជកម្ម / បច្ចេកវិទ្យាព័ត៌មាន" class="w-full border border-gray-200 rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-blue-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-medium text-gray-700 mb-1">លេខទូរស័ព្ទ</label>
+                        <input type="text" id="staff-phone" placeholder="012 345 678" class="w-full border border-gray-200 rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-blue-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-medium text-gray-700 mb-1">ស្ថានភាពគ្រួសារ</label>
+                        <select id="staff-family" onchange="toggleSpouseField()" class="w-full border border-gray-200 rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-blue-500 bg-white">
+                            <option value="នៅលីវ">នៅលីវ</option>
+                            <option value="រៀបការ">រៀបការ</option>
+                            <option value="មេម៉ាយ">មេម៉ាយ</option>
+                            <option value="ពោះម៉ាយ">ពោះម៉ាយ</option>
+                        </select>
+                    </div>
+                    <div id="spouse-wrapper" class="hidden">
+                        <label class="block text-xs font-medium text-gray-700 mb-1">ឈ្មោះ (ប្តី ឬប្រពន្ធ)</label>
+                        <input type="text" id="staff-spouse" placeholder="បញ្ចូលឈ្មោះស្វាមី ឬភរិយា" class="w-full border border-gray-200 rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-blue-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-medium text-gray-700 mb-1">ចំនួនកូន</label>
+                        <input type="number" id="staff-children" min="0" value="0" class="w-full border border-gray-200 rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-blue-500">
+                    </div>
+                </div>
+                <div class="flex justify-end gap-2 pt-4 border-t">
+                    <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl text-xs bg-gray-100 hover:bg-gray-200 text-gray-700 font-semibold transition">បោះបង់</button>
+                    <button type="submit" class="px-5 py-2 rounded-xl text-xs bg-blue-600 hover:bg-blue-700 text-white font-semibold transition">រក្សាទុក</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Digital ID Card Modal -->
+    <div id="idcard-modal" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center hidden p-4">
+        <div class="bg-white rounded-2xl max-w-sm w-full shadow-2xl overflow-hidden text-center relative">
+            <button onclick="closeIdCardModal()" class="absolute top-3 right-3 text-gray-400 hover:text-gray-600 z-10 text-lg no-print"><i class="fa-solid fa-xmark"></i></button>
+            <div class="bg-blue-900 text-white p-6 pb-8">
+                <div class="w-20 h-20 bg-white/20 rounded-full overflow-hidden flex items-center justify-center mx-auto mb-3 border-2 border-amber-400 shadow">
+                    <img id="card-photo" src="https://placehold.co/150x150/1e3a8a/ffffff?text=PHOTO" alt="Staff Photo" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/150x150/1e3a8a/ffffff?text=PHOTO'">
+                </div>
+                <h3 id="card-name" class="font-bold text-lg khmer-title">ឈ្មោះមន្ត្រី</h3>
+                <p id="card-latin" class="text-xs text-blue-200 italic mb-1">Latin Name</p>
+                <p id="card-position" class="text-xs text-amber-300 font-semibold">តួនាទី</p>
+            </div>
+            <div class="p-6 text-left space-y-2.5 bg-gray-50 text-xs">
+                <div class="flex justify-between border-b pb-1.5"><span class="text-gray-500">អត្តលេខ៖</span> <strong id="card-code" class="font-mono"></strong></div>
+                <div class="flex justify-between border-b pb-1.5"><span class="text-gray-500">អត្តសញ្ញាណប័ណ្ណ៖</span> <strong id="card-nid" class="font-mono"></strong></div>
+                <div class="flex justify-between border-b pb-1.5"><span class="text-gray-500">ការិយាល័យ៖</span> <strong id="card-office" class="text-right"></strong></div>
+                <div class="flex justify-between border-b pb-1.5"><span class="text-gray-500">ក្របខណ្ឌ៖</span> <strong id="card-rank"></strong></div>
+                <div class="flex justify-between border-b pb-1.5"><span class="text-gray-500">សញ្ញាបត្រ / ជំនាញ៖</span> <strong id="card-education"></strong></div>
+                <div class="flex justify-between border-b pb-1.5"><span class="text-gray-500">លេខទូរស័ព្ទ៖</span> <strong id="card-phone" class="font-mono"></strong></div>
+                <div class="flex justify-between border-b pb-1.5"><span class="text-gray-500">ស្ថានភាពគ្រួសារ៖</span> <strong id="card-family"></strong></div>
+                <div class="flex justify-between"><span class="text-gray-500">ប្តី ឬប្រពន្ធ៖</span> <strong id="card-spouse" class="text-blue-700"></strong></div>
+            </div>
+            <div class="p-4 bg-white border-t flex justify-center gap-2 no-print">
+                <button onclick="window.print()" class="w-full bg-blue-600 text-white py-2 rounded-lg text-xs font-semibold hover:bg-blue-700 transition">
+                    បោះពុម្ពប័ណ្ណសម្គាល់ខ្លួន
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom Notification Box -->
+    <div id="message-modal" class="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center hidden p-4">
+        <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-xl text-center space-y-4">
+            <div id="msg-icon" class="w-12 h-12 rounded-full bg-blue-50 text-blue-600 flex items-center justify-center mx-auto text-xl">
+                <i class="fa-solid fa-circle-info"></i>
+            </div>
+            <h4 id="msg-title" class="khmer-title font-bold text-base text-gray-800">ដំណឹង</h4>
+            <p id="msg-text" class="text-xs text-gray-600">សារជូនដំណឹង...</p>
+            <button onclick="closeMsgModal()" class="w-full bg-blue-600 hover:bg-blue-700 text-white py-2 rounded-xl text-xs font-semibold transition">យល់ព្រម</button>
+        </div>
+    </div>
+
+    <script>
+        // Offices list
+        const officesList = [
+            "ការិយាល័យរដ្ឋបាល និងហិរញ្ញវត្ថុ",
+            "ការិយាល័យផែនការ",
+            "ការិយាល័យស្ថិតិ",
+            "ការិយាល័យអត្តសញ្ញាណកម្មគ្រួសារក្រីក្រ",
+            "ការិយាល័យប្រជាជន និងអភិវឌ្ឍន៍",
+            "ការិយាល័យតាមដាន និងត្រួតពិនិត្យ",
+            "ការិយាល័យគ្រប់គ្រងទិន្នន័យ បច្ចេកវិទ្យា និងព័ត៌មាន",
+            "ការិយាល័យស្ថិតិវិទ្យាសាស្រ្ត បច្ចេកវិទ្យា និងនវានុវត្តន៍"
+        ];
+
+        // Default initial staff data if LocalStorage is empty
+        const defaultStaff = [
+            {
+                id: "1",
+                code: "KKP-001",
+                nid: "090 123 456",
+                name: "លោក ប្រាក់ វុទ្ធី",
+                latinName: "Prak Vuthy",
+                gender: "ប្រុស",
+                dob: "1980-05-12",
+                hireDate: "2005-03-10",
+                position: "ប្រធានមន្ទីរ",
+                office: "ការិយាល័យរដ្ឋបាល និងហិរញ្ញវត្ថុ",
+                rank: "មន្ត្រីក្របខណ្ឌ ក.១",
+                degree: "បរិញ្ញាបត្រជាន់ខ្ពស់ (អនុបណ្ឌិត)",
+                major: "រដ្ឋបាលសាធារណៈ",
+                phone: "012 445 566",
+                family: "រៀបការ",
+                spouse: "សោម សុថាវី",
+                children: 2,
+                photo: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&auto=format&fit=crop&q=80"
+            },
+            {
+                id: "2",
+                code: "KKP-002",
+                nid: "090 987 654",
+                name: "លោកស្រី នាង ចន្ថា",
+                latinName: "Neang Chantha",
+                gender: "ស្រី",
+                dob: "1985-08-20",
+                hireDate: "2010-06-15",
+                position: "អនុប្រធានមន្ទីរ",
+                office: "ការិយាល័យផែនការ",
+                rank: "មន្ត្រីក្របខណ្ឌ ក.២",
+                degree: "បរិញ្ញាបត្រ",
+                major: "សេដ្ឋវិទ្យា",
+                phone: "016 788 900",
+                family: "រៀបការ",
+                spouse: "ទុំ វាសនា",
+                children: 3,
+                photo: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=150&auto=format&fit=crop&q=80"
+            },
+            {
+                id: "3",
+                code: "KKP-003",
+                nid: "090 456 789",
+                name: "លោក ឃឹម សុខុម",
+                latinName: "Khim Sokhom",
+                gender: "ប្រុស",
+                dob: "1990-02-14",
+                hireDate: "2016-11-01",
+                position: "ប្រធានការិយាល័យ",
+                office: "ការិយាល័យគ្រប់គ្រងទិន្នន័យ បច្ចេកវិទ្យា និងព័ត៌មាន",
+                rank: "មន្ត្រីក្របខណ្ឌ ខ.១",
+                degree: "បរិញ្ញាបត្រ",
+                major: "បច្ចេកវិទ្យាព័ត៌មាន",
+                phone: "097 554 332",
+                family: "នៅលីវ",
+                spouse: "",
+                children: 0,
+                photo: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=150&auto=format&fit=crop&q=80"
+            }
+        ];
+
+        let staffList = JSON.parse(localStorage.getItem('koh_kong_staff_list')) || defaultStaff;
+        let attendanceData = JSON.parse(localStorage.getItem('koh_kong_attendance')) || {};
+
+        window.onload = function() {
+            document.getElementById('attendance-date').valueAsDate = new Date();
+            renderAll();
+        };
+
+        function saveDataToStorage() {
+            localStorage.setItem('koh_kong_staff_list', JSON.stringify(staffList));
+            localStorage.setItem('koh_kong_attendance', JSON.stringify(attendanceData));
+        }
+
+        function switchTab(tabId) {
+            ['dashboard', 'staff', 'structure', 'attendance', 'reports'].forEach(t => {
+                document.getElementById(`tab-${t}`).classList.add('hidden');
+                const btn = document.getElementById(`btn-tab-${t}`);
+                if(btn) {
+                    btn.classList.remove('bg-white/30');
+                    btn.classList.add('bg-white/10');
+                }
+            });
+            document.getElementById(`tab-${tabId}`).classList.remove('hidden');
+            const activeBtn = document.getElementById(`btn-tab-${tabId}`);
+            if(activeBtn) {
+                activeBtn.classList.remove('bg-white/10');
+                activeBtn.classList.add('bg-white/30');
+            }
+            if(tabId === 'attendance') renderAttendanceTable();
+            if(tabId === 'structure') renderStructure();
+        }
+
+        function renderAll() {
+            renderDashboard();
+            renderStaffTable();
+            renderStructure();
+        }
+
+        function renderDashboard() {
+            const total = staffList.length;
+            const female = staffList.filter(s => s.gender === 'ស្រី').length;
+            document.getElementById('stat-total').innerText = total;
+            document.getElementById('stat-female').innerText = female;
+            document.getElementById('stat-attendance').innerText = total > 0 ? "98%" : "0%";
+
+            let container = document.getElementById('office-stats-container');
+            container.innerHTML = '';
+            officesList.forEach(off => {
+                let count = staffList.filter(s => s.office === off).length;
+                container.innerHTML += `
+                    <div class="bg-gray-50 border border-gray-100 p-4 rounded-xl flex justify-between items-center">
+                        <div>
+                            <h4 class="text-xs font-bold text-gray-800">${off}</h4>
+                            <p class="text-[11px] text-gray-500 mt-0.5">ចំនួនមន្ត្រីសរុប</p>
+                        </div>
+                        <span class="bg-blue-100 text-blue-800 px-2.5 py-1 rounded-lg text-xs font-bold">${count} នាក់</span>
+                    </div>
+                `;
+            });
+        }
+
+        function renderStaffTable(data = staffList) {
+            let tbody = document.getElementById('staff-table-body');
+            tbody.innerHTML = '';
+            if(data.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="7" class="text-center py-6 text-gray-400 text-xs">មិនមានទិន្នន័យមន្ត្រីរាជការ</td></tr>`;
+                return;
+            }
+            data.forEach((staff, index) => {
+                let photoUrl = staff.photo ? staff.photo : 'https://placehold.co/150x150/e2e8f0/475569?text=PHOTO';
+                tbody.innerHTML += `
+                    <tr class="hover:bg-blue-50/50 transition">
+                        <td class="py-3 px-4 text-xs font-mono">${index + 1}</td>
+                        <td class="py-3 px-4 text-xs">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-full overflow-hidden bg-gray-200 border border-gray-300 shrink-0">
+                                    <img src="${photoUrl}" alt="Photo" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/150x150/e2e8f0/475569?text=PHOTO'">
+                                </div>
+                                <div>
+                                    <div class="font-bold text-blue-900">${staff.name} (${staff.gender})</div>
+                                    <div class="text-gray-400 text-[11px] font-mono">អត្តលេខ៖ ${staff.code} | អត្តសញ្ញាណប័ណ្ណ៖ ${staff.nid || 'គ្មាន'}</div>
+                                    <div class="text-gray-400 text-[11px]">ឡាតាំង៖ ${staff.latinName || '-'}</div>
+                                </div>
+                            </div>
+                        </td>
+                        <td class="py-3 px-4 text-xs">
+                            <div class="font-semibold text-gray-800">${staff.position}</div>
+                            <div class="text-gray-500 text-[11px]">${staff.rank || 'មិនទាន់បញ្ជាក់'}</div>
+                        </td>
+                        <td class="py-3 px-4 text-xs">
+                            <span class="inline-block bg-gray-100 text-gray-800 px-2.5 py-1 rounded-md font-medium border border-gray-200">${staff.office}</span>
+                        </td>
+                        <td class="py-3 px-4 text-xs">
+                            <div class="font-medium text-gray-800">${staff.degree || ''} (${staff.major || ''})</div>
+                            <div class="text-gray-500 mt-0.5"><i class="fa-regular fa-calendar"></i> ចូលការងារ៖ ${staff.hireDate || 'មិនระบุ'}</div>
+                            <div class="text-gray-500">ទូរស័ព្ទ៖ <span class="font-mono">${staff.phone}</span></div>
+                        </td>
+                        <td class="py-3 px-4 text-xs">
+                            <span class="px-2 py-0.5 rounded bg-indigo-50 text-indigo-700 border border-indigo-100 font-medium">${staff.family || 'នៅលីវ'}</span>
+                            ${staff.family && staff.family !== 'នៅលីវ' ? `<div class="text-gray-800 font-semibold mt-1"><i class="fa-solid fa-ring text-pink-500"></i> ប្តី/ប្រពន្ធ៖ <span class="text-blue-900">${staff.spouse || 'មិនទាន់បំពេញ'}</span></div>` : ''}
+                            <div class="text-gray-500 mt-0.5">ចំនួនកូន៖ ${staff.children !== undefined ? staff.children : 0} នាក់</div>
+                        </td>
+                        <td class="py-3 px-4 text-center">
+                            <div class="flex items-center justify-center gap-1.5">
+                                <button onclick="openIdCard('${staff.id}')" class="w-7 h-7 bg-amber-50 text-amber-600 hover:bg-amber-100 rounded-lg flex items-center justify-center transition" title="ប័ណ្ណសម្គាល់ខ្លួន"><i class="fa-solid fa-id-card text-xs"></i></button>
+                                <button onclick="openEditModal('${staff.id}')" class="w-7 h-7 bg-blue-50 text-blue-600 hover:bg-blue-100 rounded-lg flex items-center justify-center transition" title="កែប្រែ"><i class="fa-solid fa-pen text-xs"></i></button>
+                                <button onclick="deleteStaff('${staff.id}')" class="w-7 h-7 bg-red-50 text-red-600 hover:bg-red-100 rounded-lg flex items-center justify-center transition" title="លុប"><i class="fa-solid fa-trash text-xs"></i></button>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+            });
+        }
+
+        function filterStaff() {
+            let query = document.getElementById('search-input').value.toLowerCase();
+            let officeFilter = document.getElementById('filter-office').value;
+
+            let filtered = staffList.filter(staff => {
+                let matchQuery = staff.name.toLowerCase().includes(query) || staff.code.toLowerCase().includes(query) || (staff.phone && staff.phone.includes(query));
+                let matchOffice = officeFilter === "" || staff.office === officeFilter;
+                return matchQuery && matchOffice;
+            });
+            renderStaffTable(filtered);
+        }
+
+        function openAddModal() {
+            document.getElementById('staff-id').value = '';
+            document.getElementById('staff-form').reset();
+            document.getElementById('staff-photo').value = '';
+            document.getElementById('staff-photo-url').value = '';
+            document.getElementById('preview-avatar').src = 'https://placehold.co/150x150/e2e8f0/475569?text=PHOTO';
+            document.getElementById('modal-title').innerText = 'បញ្ជូលព័ត៌មានមន្ត្រីរាជការថ្មី';
+            toggleSpouseField();
+            document.getElementById('staff-modal').classList.remove('hidden');
+        }
+
+        function openEditModal(id) {
+            const staff = staffList.find(s => s.id === id);
+            if(!staff) return;
+
+            document.getElementById('staff-id').value = staff.id;
+            document.getElementById('staff-code').value = staff.code;
+            document.getElementById('staff-nid').value = staff.nid || '';
+            document.getElementById('staff-name').value = staff.name;
+            document.getElementById('staff-latin').value = staff.latinName || '';
+            document.getElementById('staff-photo').value = staff.photo || '';
+            document.getElementById('staff-photo-url').value = staff.photo && staff.photo.startsWith('http') ? staff.photo : '';
+            document.getElementById('preview-avatar').src = staff.photo || 'https://placehold.co/150x150/e2e8f0/475569?text=PHOTO';
+            document.getElementById('staff-gender').value = staff.gender;
+            document.getElementById('staff-dob').value = staff.dob || '';
+            document.getElementById('staff-hiredate').value = staff.hireDate || '';
+            document.getElementById('staff-position').value = staff.position;
+            document.getElementById('staff-office').value = staff.office;
+            document.getElementById('staff-rank').value = staff.rank || '';
+            document.getElementById('staff-degree').value = staff.degree || '';
+            document.getElementById('staff-major').value = staff.major || '';
+            document.getElementById('staff-phone').value = staff.phone || '';
+            document.getElementById('staff-family').value = staff.family || 'នៅលីវ';
+            document.getElementById('staff-spouse').value = staff.spouse || '';
+            document.getElementById('staff-children').value = staff.children !== undefined ? staff.children : 0;
+
+            toggleSpouseField();
+            document.getElementById('modal-title').innerText = 'កែប្រែព័ត៌មានមន្ត្រីរាជការ';
+            document.getElementById('staff-modal').classList.remove('hidden');
+        }
+
+        function updatePhotoPreview(url) {
+            const preview = document.getElementById('preview-avatar');
+            if(url.trim() !== '') {
+                preview.src = url;
+                document.getElementById('staff-photo').value = url;
+            } else {
+                preview.src = 'https://placehold.co/150x150/e2e8f0/475569?text=PHOTO';
+                document.getElementById('staff-photo').value = '';
+            }
+        }
+
+        function handleImageUpload(event) {
+            const file = event.target.files[0];
+            if(file) {
+                if(file.size > 2 * 1024 * 1024) {
+                    showMsg("ទំហំធំពេក", "សូមជ្រើសរើសរូបភាពដែលមានទំហំតូចជាង 2MB!", "error");
+                    return;
+                }
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const base64String = e.target.result;
+                    document.getElementById('preview-avatar').src = base64String;
+                    document.getElementById('staff-photo').value = base64String;
+                    document.getElementById('staff-photo-url').value = '';
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        function clearPhoto() {
+            document.getElementById('preview-avatar').src = 'https://placehold.co/150x150/e2e8f0/475569?text=PHOTO';
+            document.getElementById('staff-photo').value = '';
+            document.getElementById('staff-photo-url').value = '';
+            document.getElementById('staff-photo-file').value = '';
+        }
+
+        function closeModal() {
+            document.getElementById('staff-modal').classList.add('hidden');
+        }
+
+        function toggleSpouseField() {
+            let familyVal = document.getElementById('staff-family').value;
+            let spouseWrapper = document.getElementById('spouse-wrapper');
+            if(familyVal && familyVal !== 'នៅលីវ') {
+                spouseWrapper.classList.remove('hidden');
+            } else {
+                spouseWrapper.classList.add('hidden');
+                document.getElementById('staff-spouse').value = '';
+            }
+        }
+
+        function saveStaff(e) {
+            e.preventDefault();
+            const id = document.getElementById('staff-id').value;
+            const staffObj = {
+                id: id ? id : Date.now().toString(),
+                code: document.getElementById('staff-code').value,
+                nid: document.getElementById('staff-nid').value,
+                name: document.getElementById('staff-name').value,
+                latinName: document.getElementById('staff-latin').value,
+                photo: document.getElementById('staff-photo').value,
+                gender: document.getElementById('staff-gender').value,
+                dob: document.getElementById('staff-dob').value,
+                hireDate: document.getElementById('staff-hiredate').value,
+                position: document.getElementById('staff-position').value,
+                office: document.getElementById('staff-office').value,
+                rank: document.getElementById('staff-rank').value,
+                degree: document.getElementById('staff-degree').value,
+                major: document.getElementById('staff-major').value,
+                phone: document.getElementById('staff-phone').value,
+                family: document.getElementById('staff-family').value,
+                spouse: document.getElementById('staff-spouse').value,
+                children: parseInt(document.getElementById('staff-children').value) || 0
+            };
+
+            if(id) {
+                let index = staffList.findIndex(s => s.id === id);
+                if(index !== -1) staffList[index] = staffObj;
+            } else {
+                staffList.push(staffObj);
+            }
+
+            saveDataToStorage();
+            closeModal();
+            renderAll();
+            showMsg("ជោគជ័យ", "ព័ត៌មានមន្ត្រីរាជការត្រូវបានរក្សាទុកក្នុងប្រព័ន្ធដោយសុវត្ថិភាព ១០០%!", "success");
+        }
+
+        function deleteStaff(id) {
+            if(confirm("តើអ្នកពិតជាចង់លុបមន្ត្រីនេះចេញពីប្រព័ន្ធមែនទេ?")) {
+                staffList = staffList.filter(s => s.id !== id);
+                saveDataToStorage();
+                renderAll();
+                showMsg("ជោគជ័យ", "ទិន្នន័យមន្ត្រីត្រូវបានលុបចេញពីប្រព័ន្ធ!", "success");
+            }
+        }
+
+        function openIdCard(id) {
+            const staff = staffList.find(s => s.id === id);
+            if(!staff) return;
+
+            document.getElementById('card-name').innerText = staff.name;
+            document.getElementById('card-latin').innerText = staff.latinName || '';
+            document.getElementById('card-position').innerText = staff.position;
+            document.getElementById('card-code').innerText = staff.code;
+            document.getElementById('card-nid').innerText = staff.nid || 'គ្មាន';
+            document.getElementById('card-office').innerText = staff.office;
+            document.getElementById('card-rank').innerText = staff.rank;
+            document.getElementById('card-education').innerText = (staff.degree || '') + ' - ' + (staff.major || '');
+            document.getElementById('card-phone').innerText = staff.phone;
+            document.getElementById('card-family').innerText = (staff.family || 'នៅលីវ') + ' | កូន៖ ' + (staff.children || 0) + ' នាក់';
+            document.getElementById('card-spouse').innerText = (staff.family && staff.family !== 'នៅលីវ' && staff.spouse) ? staff.spouse : 'គ្មាន / មិនមាន';
+            
+            const cardPhoto = document.getElementById('card-photo');
+            cardPhoto.src = staff.photo ? staff.photo : 'https://placehold.co/150x150/1e3a8a/ffffff?text=PHOTO';
+
+            document.getElementById('idcard-modal').classList.remove('hidden');
+        }
+
+        function closeIdCardModal() {
+            document.getElementById('idcard-modal').classList.add('hidden');
+        }
+
+        function renderStructure() {
+            let grid = document.getElementById('org-structure-grid');
+            grid.innerHTML = '';
+            officesList.forEach(off => {
+                let count = staffList.filter(s => s.office === off).length;
+                grid.innerHTML += `
+                    <div class="bg-gray-50 border border-gray-200 rounded-2xl p-5 shadow-sm space-y-3">
+                        <div class="w-10 h-10 bg-blue-900 text-amber-400 rounded-xl flex items-center justify-center font-bold text-sm">
+                            <i class="fa-solid fa-building"></i>
+                        </div>
+                        <h4 class="khmer-title font-bold text-sm text-gray-800">${off}</h4>
+                        <div class="flex justify-between items-center text-xs text-gray-500 pt-2 border-t border-gray-200">
+                            <span>មន្ត្រីសរុប៖</span>
+                            <strong class="text-blue-900 font-bold">${count} នាក់</strong>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        function renderAttendanceTable() {
+            let tbody = document.getElementById('attendance-table-body');
+            tbody.innerHTML = '';
+            if(staffList.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="4" class="text-center py-6 text-gray-400 text-xs">មិនមានទិន្នន័យមន្ត្រី</td></tr>`;
+                return;
+            }
+            let dateKey = document.getElementById('attendance-date').value || new Date().toISOString().split('T')[0];
+            let currentAtt = attendanceData[dateKey] || {};
+
+            staffList.forEach(staff => {
+                let status = currentAtt[staff.id] ? currentAtt[staff.id].status : 'present';
+                let note = currentAtt[staff.id] ? currentAtt[staff.id].note : '';
+                tbody.innerHTML += `
+                    <tr class="hover:bg-gray-50 transition">
+                        <td class="py-3 px-4 text-xs">
+                            <div class="font-bold text-gray-800">${staff.name}</div>
+                            <div class="text-gray-400 text-[11px] font-mono">អត្តលេខ៖ ${staff.code}</div>
+                        </td>
+                        <td class="py-3 px-4 text-xs text-gray-600">${staff.office}</td>
+                        <td class="py-3 px-4 text-center">
+                            <select id="att-status-${staff.id}" class="border border-gray-200 rounded-lg px-2 py-1 text-xs bg-white focus:outline-none">
+                                <option value="present" ${status==='present'?'selected':''}>✅ វត្តមាន</option>
+                                <option value="permission" ${status==='permission'?'selected':''}>📝 សុំច្បាប់</option>
+                                <option value="absent" ${status==='absent'?'selected':''}>❌ អវត្តមាន</option>
+                            </select>
+                        </td>
+                        <td class="py-3 px-4 text-xs">
+                            <input type="text" id="att-note-${staff.id}" value="${note}" placeholder="មូលហេតុសុំច្បាប់..." class="w-full border border-gray-200 rounded-lg px-2 py-1 text-xs focus:outline-none">
+                        </td>
+                    </tr>
+                `;
+            });
+        }
+
+        function saveAttendance() {
+            let dateKey = document.getElementById('attendance-date').value;
+            if(!dateKey) return;
+            if(!attendanceData[dateKey]) attendanceData[dateKey] = {};
+
+            staffList.forEach(staff => {
+                let stSel = document.getElementById(`att-status-${staff.id}`);
+                let noIn = document.getElementById(`att-note-${staff.id}`);
+                if(stSel && noIn) {
+                    attendanceData[dateKey][staff.id] = {
+                        status: stSel.value,
+                        note: noIn.value
+                    };
+                }
+            });
+
+            saveDataToStorage();
+            showMsg("ជោគជ័យ", "ទិន្នន័យវត្តមានប្រចាំថ្ងៃត្រូវបានរក្សាទុកដោយជោគជ័យ!", "success");
+        }
+
+        function exportDataJSON() {
+            const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify({ staffList, attendanceData }));
+            const dlAnchorElem = document.createElement('a');
+            dlAnchorElem.setAttribute("href", dataStr);
+            dlAnchorElem.setAttribute("download", "koh_kong_planning_staff_backup.json");
+            dlAnchorElem.click();
+        }
+
+        function importDataJSON(event) {
+            const fileReader = new FileReader();
+            if(event.target.files[0]) {
+                fileReader.readAsText(event.target.files[0], "UTF-8");
+                fileReader.onload = function(e) {
+                    try {
+                        const parsed = JSON.parse(e.target.result);
+                        if(parsed.staffList) {
+                            staffList = parsed.staffList;
+                            attendanceData = parsed.attendanceData || {};
+                            saveDataToStorage();
+                            renderAll();
+                            showMsg("ជោគជ័យ", "ទិន្នន័យត្រូវបានស្ដារចូលប្រព័ន្ធដោយជោគជ័យ ១០០%!", "success");
+                        }
+                    } catch(err) {
+                        showMsg("កំហុស", "ឯកសារមិនត្រឹមត្រូវទេ!", "error");
+                    }
+                };
+            }
+        }
+
+        function printReport() {
+            window.print();
+        }
+
+        function showMsg(title, text, type) {
+            document.getElementById('msg-title').innerText = title;
+            document.getElementById('msg-text').innerText = text;
+            document.getElementById('message-modal').classList.remove('hidden');
+        }
+
+        function closeMsgModal() {
+            document.getElementById('message-modal').classList.add('hidden');
+        }
+    </script>
+</body>
+</html>
